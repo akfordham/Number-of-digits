@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number of Digits</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f2f2f2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      width: 420px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      padding: 18px;
+    }
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 18px;
+      color: #222;
+    }
+    p {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.4;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #444;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      background: #fafafa;
+      box-sizing: border-box;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      margin-top: 14px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid #e0e0e0;
+      background: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    .result {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #fafafa;
+      border: 1px solid #ddd;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      color: #111;
+    }
+    .footer {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Number of Digits (JavaScript Function)</h1>
+    <p>
+      This page uses a JavaScript function <b>numOfDigits(n)</b> that returns
+      how many digits are in a given integer.
+    </p>
+
+    <label for="numberInput">Enter an Integer</label>
+    <input id="numberInput" type="number" placeholder="Example: 10000" />
+
+    <button onclick="calculate()">Calculate Digits</button>
+
+    <div id="result" class="result">Result: —</div>
+
+    <div class="footer">
+      Example: numOfDigits(10000) → 5
+    </div>
+  </div>
+
+  <script>
+    // Required function
+    function numOfDigits(n) {
+      // Convert to absolute value to handle negatives
+      n = Math.abs(n);
+
+      // Convert number to string and count characters
+      return n.toString().length;
+    }
+
+    function calculate() {
+      const input = document.getElementById("numberInput").value;
+      const resultBox = document.getElementById("result");
+
+      if (input === "") {
+        resultBox.textContent = "Result: Please enter a number.";
+        return;
+      }
+
+      const number = Number(input);
+
+      if (!Number.isInteger(number)) {
+        resultBox.textContent = "Result: Please enter a valid integer.";
+        return;
+      }
+
+      const digits = numOfDigits(number);
+      resultBox.textContent = "Result: " + digits;
+    }
+  </script>
+</body>
+</html>
